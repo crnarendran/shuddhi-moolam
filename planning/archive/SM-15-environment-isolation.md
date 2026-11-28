@@ -1,9 +1,13 @@
 ---
+id: SM-15
 title: "SM-15: Backend Environment Isolation"
-status: "shipped"
+type: ticket
 points: 5
+status: shipped
+depends_on: [SM-09]
 assigned_to: "Developer"
-archived_at: 2026-11-28
+created_at: 2026-11-28
+tags: [infra, firebase, isolation]
 ---
 
 # SM-15: Backend Environment Isolation (Dev/Staging/Prod)
