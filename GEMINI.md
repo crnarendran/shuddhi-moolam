@@ -1,4 +1,4 @@
-<!-- BEGIN GENERATED: swarm-protocol-gemini from swarm-ops GEMINI.md @ 1725b7a5. Do not edit here: change swarm-ops GEMINI.md and run its scripts/sync-agents-protocol.mjs (§17). -->
+<!-- BEGIN GENERATED: swarm-protocol-gemini from swarm-ops GEMINI.md @ 1d3b3b04. Do not edit here: change swarm-ops GEMINI.md and run its scripts/sync-agents-protocol.mjs (§17). -->
 
 ## 0. About this file
 
@@ -39,6 +39,10 @@ block at the end of sanjeev-ai `.agents/AGENTS.md`. Source: swarm-ops
   `staging` -> `main` PR, not again on `main`. Docs sync runs from `staging`
   only. A dev-only repo keeps its deploy and docs sync on `dev`; only CI
   stops. CI stays runnable by hand (`workflow_dispatch`).
+- **Skill evals (2026-11-28, SKE-4):** a change to a project's skills passes
+  `npm run skill-evals` (exit 0) before dev->staging; paste the report summary
+  into the promotion note. Subscription sign-ins only; a quota message stops
+  the run (§11).
 
 ## 11. Escalation: what blocks you goes to whom
 
