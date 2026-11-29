@@ -163,7 +163,7 @@ URL after (a) it reaches the `portal_docs` collection via a `staging` sync and
 (b) the `docs-portal` app is redeployed so its static route regenerates — see
 `knowledge/infrastructure.md`.
 
-<!-- BEGIN GENERATED: swarm-protocol from swarm-ops AGENTS.md @ 1d3b3b04. Do not edit here: change swarm-ops AGENTS.md and run its scripts/sync-agents-protocol.mjs (§17). -->
+<!-- BEGIN GENERATED: swarm-protocol from swarm-ops AGENTS.md @ a25074dd. Do not edit here: change swarm-ops AGENTS.md and run its scripts/sync-agents-protocol.mjs (§17). -->
 
 ## 5. Swarm Architecture (Multi-Agent Roles)
 
@@ -388,11 +388,12 @@ project's orchestrator applies this rule in its own `.github/workflows`. Before
 dropping CI on `main`, it checks that no deploy workflow depends on a CI run
 there.
 
-**Skill evals before promotion (user-approved 2026-11-28, SKE-4).** A change
-to a project's skills passes that project's skill evals (`npm run
-skill-evals`, exit 0) before dev→staging; paste the report summary into the
-promotion note. Evals run on subscription sign-ins only; a quota message stops
-the run (§11).
+**Skill evals before promotion (user-approved 2026-11-28, SKE-4; amended
+2026-11-29, SKE-5).** A change to a project's skills passes that project's
+skill evals (`npm run skill-evals`, exit 0) before dev→staging; paste the
+report summary into the promotion note. Evals run on subscription sign-ins, or
+for Gemini on a free-tier API key with no billing and synthetic cases only; a
+quota message stops the run (§11).
 
 **NEVER force-push `dev`/`staging`/`main`.** A rejected push means someone
 pushed first: `git fetch` + merge/rebase, resolve by KEEPING BOTH sides, then
