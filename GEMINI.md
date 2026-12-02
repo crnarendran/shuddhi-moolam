@@ -1,4 +1,4 @@
-<!-- BEGIN GENERATED: swarm-protocol-gemini from swarm-ops GEMINI.md @ 3ace15a3. Do not edit here: change swarm-ops GEMINI.md and run its scripts/sync-agents-protocol.mjs (§17). -->
+<!-- BEGIN GENERATED: swarm-protocol-gemini from swarm-ops GEMINI.md @ 1328aacb. Do not edit here: change swarm-ops GEMINI.md and run its scripts/sync-agents-protocol.mjs (§17). -->
 
 ## 0. About this file
 
@@ -69,6 +69,9 @@ keep going. **Stop** only for what is expensive or irreversible to guess.
   (2026-11-05):** on your next turn after the hour, send it once as an
   `action-required` message (what, why, what it unblocks), so they can
   answer from Mission Control.
+- **Record a user approval or decision word for word (2026-12-02):** put the
+  user's exact words and the date into the spec (or handoff) when they arrive,
+  not later; Claude compaction drops wording. Relay approvals by quoting it.
 - **When a story's next step is the user's:** set its Status to exactly `⏸ You · <date> · <step, under 40 characters>` and stop work on it. Mission Control shows it and the reseed messages the user once, so don't also message them. A one-off ask with no story still goes as `action-required`.
 - **Paid overage / top-up credits: STOP.** Never spend overage,
   pay-as-you-go or top-up credit without the user's explicit approval for
@@ -286,5 +289,12 @@ self-explanatory tooltip and accessible label on every control; phone-first at
 360 px (check 360 and 390), no fixed screen height (`dvh`). Reference: JLG
 dashboard `dashboard/src/Layout.tsx` + `navigation.ts` (description = tooltip).
 New UIs now; existing ones as each project schedules; every onboarding includes it.
+
+## 21. Keep fine detail (2026-12-02)
+
+Write a lesson to your memory file when you learn it, with its reason, not at close-out;
+a lesson beyond one project also goes into a spec finding or ADR (the learnings feed).
+Record user approvals verbatim when given (§11). (Claude sessions also keep a verbatim
+copy of the user's messages through compaction; Antigravity has no such hook.)
 
 <!-- END GENERATED: swarm-protocol-gemini -->

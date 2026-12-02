@@ -163,7 +163,7 @@ URL after (a) it reaches the `portal_docs` collection via a `staging` sync and
 (b) the `docs-portal` app is redeployed so its static route regenerates — see
 `knowledge/infrastructure.md`.
 
-<!-- BEGIN GENERATED: swarm-protocol from swarm-ops AGENTS.md @ 3ace15a3. Do not edit here: change swarm-ops AGENTS.md and run its scripts/sync-agents-protocol.mjs (§17). -->
+<!-- BEGIN GENERATED: swarm-protocol from swarm-ops AGENTS.md @ 1328aacb. Do not edit here: change swarm-ops AGENTS.md and run its scripts/sync-agents-protocol.mjs (§17). -->
 
 ## 5. Swarm Architecture (Multi-Agent Roles)
 
@@ -586,6 +586,13 @@ something in chat and an hour has passed with no answer, send it as an
 saying what you need, why, and what it unblocks, so they can answer it later
 from Mission Control. Do it on your next turn after the hour, and send each
 question once; if the answer then comes in chat, ack the message yourself.
+
+**Record a user approval or decision word for word, when it is given (user
+decision, 2026-12-02, SAG-11).** Write the user's exact words, with the date,
+into the spec (or the handoff file, if there is no spec) at the moment the
+approval or decision arrives, not later. Claude sessions auto-compact at 400K
+tokens, and a compaction keeps the decision but drops its wording, which §9, §12
+and §18.2 need verbatim. Relaying an approval means quoting that record.
 
 **When the next step on a story is the user's, set its Status to the
 `⏸ You · …` form (§7) and stop work on it.** You need not also message them about
@@ -1390,5 +1397,34 @@ label, route and description; the description is the item's tooltip.
 (each orchestrator owns its own adoption; it is not a reason to stop other work). Every
 new project onboarding includes it. A spec for a user-facing screen says how it fits the
 shell.
+
+## 21. Keep fine detail through compaction (user-approved 2026-12-02, CMP-2, CMP-4)
+
+Claude sessions auto-compact at 400K tokens (the user, 2026-12-02: "yes let us do all
+models"). A compaction keeps decisions and drops detail. This section says what must survive.
+
+**When summarising this conversation for compaction, keep:**
+1. every user approval or decision still in force, in the user's exact words with its date,
+   or a pointer to where §11 (SAG-11) recorded it;
+2. open questions to the user, and promises made to other sessions;
+3. each lesson learnt in this session, with the reason behind it;
+4. in-flight dispatches, held locks, open PR numbers and their state;
+5. environment facts that cost a mistake to learn (which project, branch, URL or account).
+
+**After a compaction,** re-read your handoff file and your inbox before acting. The user's
+exact recent messages are saved, verbatim, in `session-notes/<sessionId>.md` in your Claude
+project folder (CMP-3); quote from there, never from the summary. Those notes stay on this
+machine: never commit, mail or log them.
+
+**Write a lesson when you learn it (CMP-4),** not at close-out: anything that cost a mistake
+goes into your memory file at once, with its reason. A lesson that holds beyond one project
+also goes into a spec finding or an ADR, which `scripts/build-learnings.mjs` turns into the
+Mission Control learnings feed.
+
+**Each repo runs the capture hook** (CMP-3): its `.claude/settings.json` has a `PreCompact`
+entry (`manual|auto`) and a `SessionStart` entry (`compact`) running
+`node C:\Naren\.swarm-ops-runtime\scripts\hooks/precompact-capture.mjs` (the second with
+`--session-start`). swarm-ops runs its own copy. Each orchestrator adds the entries to its own
+repo under a lock.
 
 <!-- END GENERATED: swarm-protocol -->
