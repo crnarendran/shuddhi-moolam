@@ -177,6 +177,8 @@ export function SpreadsPage(
           />
           <span className="text-zinc-400">vs</span>
           <select
+            aria-label="Reference commodity"
+            title="Select baseline commodity to compare against"
             value={reference}
             onChange={(e) => setReference(e.target.value)}
             className="bg-zinc-50 dark:bg-zinc-900 border border-zinc-300

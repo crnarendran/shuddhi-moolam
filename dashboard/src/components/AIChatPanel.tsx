@@ -165,12 +165,18 @@ export function AIChatPanel({ isOpen, onClose, contextText }: { isOpen: boolean;
   };
 
   return (
-    <div className={`fixed top-0 right-0 h-full w-full sm:w-[400px] z-50 bg-white dark:bg-zinc-900 shadow-2xl flex flex-col transition-transform duration-300 ${isOpen ? 'translate-x-0' : 'translate-x-full'}`}>
+    <div className={`fixed top-0 right-0 h-dvh w-full sm:w-[400px] z-50 bg-white dark:bg-zinc-900 shadow-2xl flex flex-col transition-transform duration-300 ${isOpen ? 'translate-x-0' : 'translate-x-full'}`}>
       <div className="flex items-center justify-between p-4 border-b border-zinc-200 dark:border-zinc-800">
         <div className="font-semibold text-zinc-900 dark:text-zinc-100 flex items-center gap-2">
           <Bot className="w-5 h-5 text-blue-600" /> AI Analytics Chat
         </div>
-        <button onClick={onClose} className="p-1 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label="Close AI chat"
+          title="Close AI chat"
+          className="p-1 rounded-md hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+        >
           <X className="w-5 h-5 text-zinc-500 dark:text-zinc-400" />
         </button>
       </div>
@@ -259,7 +265,13 @@ export function AIChatPanel({ isOpen, onClose, contextText }: { isOpen: boolean;
           rows={1}
           className="w-full bg-white dark:bg-zinc-800 border border-zinc-300 dark:border-zinc-700 rounded-xl pl-4 pr-12 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 text-zinc-900 dark:text-zinc-100 placeholder-zinc-500 dark:placeholder-zinc-400 resize-none overscroll-contain transition-shadow"
         />
-        <button type="submit" disabled={!input.trim() || isLoading} className="absolute right-6 bottom-6 p-2 bg-blue-600 hover:bg-blue-700 rounded-full text-white transition-colors disabled:opacity-50 shadow-sm">
+        <button
+          type="submit"
+          disabled={!input.trim() || isLoading}
+          aria-label="Send message"
+          title="Send message"
+          className="absolute right-6 bottom-6 p-2 bg-blue-600 hover:bg-blue-700 rounded-full text-white transition-colors disabled:opacity-50 shadow-sm"
+        >
           <Send className="w-4 h-4" />
         </button>
       </form>

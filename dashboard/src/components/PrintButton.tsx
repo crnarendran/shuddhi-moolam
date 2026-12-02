@@ -34,7 +34,9 @@ export function PrintButton(
 
   return (
     <button
+      type="button"
       onClick={handlePrint}
+      aria-label="Print or save report as PDF"
       title="Print or save this report as a PDF"
       className="print:hidden flex items-center gap-2 px-3 py-2 text-sm
         font-medium rounded-md border border-zinc-300 dark:border-zinc-700

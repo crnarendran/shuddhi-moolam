@@ -45,8 +45,10 @@ export function ReportIntro({ help }: { help: ReportHelp }) {
           {help.title}
         </h2>
         <button
+          type="button"
           onClick={toggle}
           aria-expanded={open}
+          title={open ? 'Hide report guide' : 'Show report guide'}
           className="shrink-0 text-xs flex items-center gap-1 px-2 py-1
             rounded-md text-zinc-500 dark:text-zinc-400 hover:text-zinc-800
             dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800">
