@@ -14,7 +14,7 @@ scale (1, 2, 3, 5, 8); keep any single execution batch ≤ 5 points.
 
 | ID | Title | Points | Depends on |
 |---|---|---|---|
-| [SM-73](SM-73-web-ui-standard.md) | §20 Web UI Standard Compliance (App Shell, Navigation, A11y & dvh) *(draft — awaiting user approval)* | 5 | SM-71 |
+| — | _No open tickets — backlog clear._ | — | — |
 
 New tweaks/features get the next free id (SM-40+). Add a row here and a ticket
 file, then implement dev → staging → main.
@@ -149,6 +149,13 @@ the full ticket + implementation notes. Do **not** re-plan these.
   `dashboard/src/lib/analytics.test.ts` so `vitest` passes with zero `.env`
   files, and added root `"verify:local"` (`npm --prefix functions test &&
   npm --prefix dashboard test`) failing non-zero if either suite fails.
+- **§20 Web UI Standard compliance** SM-73: unified 10-route `navigation.ts`
+  registry with tooltips & role/plan gating, `Layout.tsx` fixed `lg:` sidebar +
+  compact `h-14` top bar + `Escape`/scroll-locked mobile drawer + `SM-71`
+  `ContextSwitcher` (retiring `SubTabs` & `SettingsSection`), `usePlan.ts`
+  cold-load entitlement race fix, `title`/`aria-label`/`aria-pressed` a11y pass,
+  collapsible `SettingsPage` per-report exclusions, and `min-h-dvh`/`100dvh`
+  migration across the dashboard (`466cc13`).
 
 **Backfill (SM-15 historical):** handled by regular manual ingestion — see
 `planning/archive/SM-15-historical-backfill.md`.
