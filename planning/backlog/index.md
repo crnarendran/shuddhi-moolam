@@ -14,7 +14,7 @@ scale (1, 2, 3, 5, 8); keep any single execution batch ≤ 5 points.
 
 | ID | Title | Points | Depends on |
 |---|---|---|---|
-| — | _No open tickets — backlog clear._ | — | — |
+| [SM-73](SM-73-web-ui-standard.md) | §20 Web UI Standard Compliance (App Shell, Navigation, A11y & dvh) *(draft — awaiting user approval)* | 5 | SM-71 |
 
 New tweaks/features get the next free id (SM-40+). Add a row here and a ticket
 file, then implement dev → staging → main.
