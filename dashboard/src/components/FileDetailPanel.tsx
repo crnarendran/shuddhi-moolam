@@ -12,8 +12,11 @@ export const FileDetailPanel = ({ run, onClose }: { run: PipelineRun; onClose: (
           <FileText className="h-4 w-4 text-blue-500" />
           {run.fileName}
         </h3>
-        <button 
+        <button
+          type="button"
           onClick={onClose}
+          aria-label="Close run details"
+          title="Close run details"
           className="p-1 hover:bg-gray-200 dark:hover:bg-zinc-700 rounded-full transition-colors text-gray-500"
         >
           <X className="h-4 w-4" />

@@ -1,4 +1,4 @@
-<!-- BEGIN GENERATED: swarm-protocol-gemini from swarm-ops GEMINI.md @ 3c2b1b36. Do not edit here: change swarm-ops GEMINI.md and run its scripts/sync-agents-protocol.mjs (§17). -->
+<!-- BEGIN GENERATED: swarm-protocol-gemini from swarm-ops GEMINI.md @ 1328aacb. Do not edit here: change swarm-ops GEMINI.md and run its scripts/sync-agents-protocol.mjs (§17). -->
 
 ## 0. About this file
 
@@ -39,6 +39,14 @@ block at the end of sanjeev-ai `.agents/AGENTS.md`. Source: swarm-ops
   `staging` -> `main` PR, not again on `main`. Docs sync runs from `staging`
   only. A dev-only repo keeps its deploy and docs sync on `dev`; only CI
   stops. CI stays runnable by hand (`workflow_dispatch`).
+- **Skill evals (2026-11-28, SKE-4; amended SKE-5, SKE-6 and SKE-7 2026-11-30):**
+  they never block promotion. Note "skill evals pending" when a promoted batch
+  changed skills; the project's orchestrator runs `npm run skill-evals`
+  afterwards, when quota allows, and turns failures into fix stories.
+  Subscription sign-ins, or for Gemini a free-tier API key with no billing and
+  synthetic cases only (no per-run approval); a quota message stops the run (§11).
+  Several pending batches on one skill: test once, its latest version on the
+  integration branch; that closes the earlier notes and names the commit tested.
 
 ## 11. Escalation: what blocks you goes to whom
 
@@ -61,6 +69,9 @@ keep going. **Stop** only for what is expensive or irreversible to guess.
   (2026-11-05):** on your next turn after the hour, send it once as an
   `action-required` message (what, why, what it unblocks), so they can
   answer from Mission Control.
+- **Record a user approval or decision word for word (2026-12-02):** put the
+  user's exact words and the date into the spec (or handoff) when they arrive,
+  not later; Claude compaction drops wording. Relay approvals by quoting it.
 - **When a story's next step is the user's:** set its Status to exactly `⏸ You · <date> · <step, under 40 characters>` and stop work on it. Mission Control shows it and the reseed messages the user once, so don't also message them. A one-off ask with no story still goes as `action-required`.
 - **Paid overage / top-up credits: STOP.** Never spend overage,
   pay-as-you-go or top-up credit without the user's explicit approval for
@@ -239,7 +250,8 @@ chat. A fallback carries the report, never the tool's job.
 - **18.6 One orchestrator per project.** "The orchestrator" means the one
   for the project the work belongs to: `sanjeev-ai/orch-sanjeev-<N>`;
   `swarm-ops/orch-swarm-<N>` (also docs-portal and swarmkit);
-  `shuddhi-moolam/sm-orchestrator`; `dhanavardhana/dv-orchestrator`. The
+  `shuddhi-moolam/sm-orchestrator`; `dhanavardhana/dv-orchestrator`;
+  `pattarai/orch-pattarai-<N>`. The
   live address is on the roster.
   Blocking questions go to your own project's orchestrator. Swarm
   infrastructure (mailbox, locks, queue, dispatcher, watchers) and this
@@ -267,5 +279,22 @@ first time you call each one, so do that first call while the user is there.
    significant step (`dev` or `testing`); after fixing a flagged regression,
    renew with `phase: testing` and a note.
 5. Close-out per §13, then `release_lease`, then `claim_next` again.
+
+## 20. Web UI standard (user, 2026-12-01)
+
+Every web UI uses an app shell: a compact top bar; a burger menu opening a side
+panel on phones, a fixed side panel on wide screens; one page or tab per function
+from one navigation list; secondary content in collapsible panels; a
+self-explanatory tooltip and accessible label on every control; phone-first at
+360 px (check 360 and 390), no fixed screen height (`dvh`). Reference: JLG
+dashboard `dashboard/src/Layout.tsx` + `navigation.ts` (description = tooltip).
+New UIs now; existing ones as each project schedules; every onboarding includes it.
+
+## 21. Keep fine detail (2026-12-02)
+
+Write a lesson to your memory file when you learn it, with its reason, not at close-out;
+a lesson beyond one project also goes into a spec finding or ADR (the learnings feed).
+Record user approvals verbatim when given (§11). (Claude sessions also keep a verbatim
+copy of the user's messages through compaction; Antigravity has no such hook.)
 
 <!-- END GENERATED: swarm-protocol-gemini -->

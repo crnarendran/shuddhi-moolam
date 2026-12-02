@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Bell, Eye, EyeOff } from 'lucide-react';
+import { Bell, ChevronDown, ChevronRight, Eye, EyeOff } from 'lucide-react';
 import { auth } from '../firebase';
 import { COMMODITIES, type Commodity } from '../lib/reporting';
 import { useUserSettings } from '../hooks/useUserSettings';
@@ -83,6 +83,7 @@ export function SettingsPage() {
   const [alertSaving, setAlertSaving] = useState(false);
   const [alertSaved, setAlertSaved] = useState(false);
   const [alertError, setAlertError] = useState<string | null>(null);
+  const [perReportOpen, setPerReportOpen] = useState(false);
   const savedTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -152,6 +153,10 @@ export function SettingsPage() {
   const globalExcluded = new Set(p.globalExcluded);
   const allowed = COMMODITIES.filter((c) => !globalExcluded.has(c.key));
   const shownGlobal = COMMODITIES.length - globalExcluded.size;
+  const totalReportExcluded = REPORTS.reduce((sum, r) => {
+    const excluded = new Set(p.reports[r.id]?.excluded ?? []);
+    return sum + allowed.filter((c) => excluded.has(c.key)).length;
+  }, 0);
 
   const save = (next: Personalization) =>
     void update({ personalization: next });
@@ -326,15 +331,32 @@ export function SettingsPage() {
             </p>
           </div>
           <div className="flex gap-2">
-            <button className={bulkBtn} onClick={() => setGlobal([])}>
+            <button
+              type="button"
+              className={bulkBtn}
+              title="Show all commodities globally"
+              onClick={() => setGlobal([])}
+            >
               Show all
             </button>
-            <button className={bulkBtn}
-              onClick={() => setGlobal(allKeys)}>Hide all</button>
-            <button className={bulkBtn}
+            <button
+              type="button"
+              className={bulkBtn}
+              title="Hide all commodities globally"
+              onClick={() => setGlobal(allKeys)}
+            >
+              Hide all
+            </button>
+            <button
+              type="button"
+              className={bulkBtn}
+              title="Show only core sheet commodities"
               onClick={() => setGlobal(
                 COMMODITIES.filter((c) => c.tier !== 'core').map((c) => c.key)
-              )}>Core only</button>
+              )}
+            >
+              Core only
+            </button>
           </div>
         </div>
 
@@ -349,6 +371,13 @@ export function SettingsPage() {
                 return (
                   <button
                     key={c.key}
+                    type="button"
+                    aria-pressed={!hidden}
+                    title={
+                      hidden
+                        ? `Show ${c.label} in all reports`
+                        : `Hide ${c.label} from all reports`
+                    }
                     onClick={() => toggleGlobal(c.key)}
                     className={`flex items-center gap-1.5 text-sm px-2.5 py-1
                       rounded-md border transition-colors ${hidden
@@ -375,58 +404,124 @@ export function SettingsPage() {
       </section>
 
       {/* Per-report exclusions */}
-      <section className="flex flex-col gap-3">
-        <div>
-          <h2 className="text-lg font-semibold text-zinc-900 dark:text-zinc-100">
-            Per report
-          </h2>
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            Hide more within a single report. Only globally-shown commodities
-            can be toggled here.
-          </p>
-        </div>
-        {REPORTS.map((r) => {
-          const excluded = new Set(p.reports[r.id]?.excluded ?? []);
-          const shown = allowed.filter((c) => !excluded.has(c.key)).length;
-          return (
-            <div key={r.id} className="bg-white dark:bg-zinc-800 rounded-lg
-              border border-zinc-200 dark:border-zinc-700 p-3">
-              <p className="text-sm font-medium text-zinc-700 dark:text-zinc-200
-                mb-2">{r.label}
-                <span className="text-xs font-normal text-zinc-400 ml-2">
-                  showing {shown} of {allowed.length}
-                </span>
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {allowed.map((c) => {
-                  const hidden = excluded.has(c.key);
-                  return (
-                    <button
-                      key={c.key}
-                      onClick={() => toggleReport(r.id, c.key)}
-                      className={`flex items-center gap-1.5 text-xs px-2 py-1
-                        rounded-md border ${hidden
-                          ? 'border-zinc-200 dark:border-zinc-700 ' +
-                            'text-zinc-400 dark:text-zinc-500'
-                          : 'border-zinc-300 dark:border-zinc-600 ' +
-                            'text-zinc-800 dark:text-zinc-100'}`}
-                    >
-                      {hidden
-                        ? <EyeOff className="h-3 w-3" />
-                        : <Eye className="h-3 w-3" />}
-                      {c.label}
-                    </button>
-                  );
-                })}
-                {allowed.length === 0 && (
-                  <span className="text-xs text-zinc-400">
-                    All commodities are hidden globally.
-                  </span>
-                )}
-              </div>
-            </div>
-          );
-        })}
+      <section
+        className="bg-white dark:bg-zinc-800 rounded-lg border
+          border-zinc-200 dark:border-zinc-700"
+      >
+        <button
+          type="button"
+          onClick={() => setPerReportOpen((v) => !v)}
+          aria-expanded={perReportOpen}
+          title={
+            perReportOpen
+              ? 'Collapse per-report exclusions'
+              : 'Expand per-report exclusions'
+          }
+          className="w-full p-4 flex items-center justify-between gap-3
+            text-left hover:bg-zinc-50 dark:hover:bg-zinc-800/80
+            rounded-lg transition-colors"
+        >
+          <span className="flex items-start gap-2 min-w-0">
+            {perReportOpen ? (
+              <ChevronDown
+                className="h-4 w-4 mt-1 text-zinc-500 shrink-0"
+                aria-hidden="true"
+              />
+            ) : (
+              <ChevronRight
+                className="h-4 w-4 mt-1 text-zinc-500 shrink-0"
+                aria-hidden="true"
+              />
+            )}
+            <span className="min-w-0">
+              <span
+                className="block text-base font-semibold text-zinc-900
+                  dark:text-zinc-100"
+              >
+                Per report
+              </span>
+              <span
+                className="block text-xs text-zinc-500 dark:text-zinc-400
+                  mt-0.5"
+              >
+                Hide more within a single report. Only globally-shown
+                commodities can be toggled here.
+              </span>
+            </span>
+          </span>
+          <span
+            className={`shrink-0 text-xs font-medium px-2.5 py-1 rounded-full ${
+              totalReportExcluded > 0
+                ? 'bg-blue-50 text-blue-700 dark:bg-blue-900/30 ' +
+                  'dark:text-blue-300'
+                : 'bg-zinc-100 text-zinc-600 dark:bg-zinc-700 ' +
+                  'dark:text-zinc-300'
+            }`}
+          >
+            {totalReportExcluded > 0
+              ? `${totalReportExcluded} ${
+                  totalReportExcluded === 1 ? 'override' : 'overrides'
+                }`
+              : 'All visible'}
+          </span>
+        </button>
+
+        {perReportOpen && (
+          <div
+            className="px-4 pb-4 pt-3 flex flex-col gap-3 border-t
+              border-zinc-100 dark:border-zinc-700/70"
+          >
+            {REPORTS.map((r) => {
+              const excluded = new Set(p.reports[r.id]?.excluded ?? []);
+              const shown = allowed.filter((c) => !excluded.has(c.key)).length;
+              return (
+                <div key={r.id} className="bg-zinc-50 dark:bg-zinc-900/50 rounded-lg
+                  border border-zinc-200 dark:border-zinc-700 p-3">
+                  <p className="text-sm font-medium text-zinc-700 dark:text-zinc-200
+                    mb-2">{r.label}
+                    <span className="text-xs font-normal text-zinc-400 ml-2">
+                      showing {shown} of {allowed.length}
+                    </span>
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {allowed.map((c) => {
+                      const hidden = excluded.has(c.key);
+                      return (
+                        <button
+                          key={c.key}
+                          type="button"
+                          aria-pressed={!hidden}
+                          title={
+                            hidden
+                              ? `Show ${c.label} in ${r.label}`
+                              : `Hide ${c.label} in ${r.label}`
+                          }
+                          onClick={() => toggleReport(r.id, c.key)}
+                          className={`flex items-center gap-1.5 text-xs px-2 py-1
+                            rounded-md border ${hidden
+                              ? 'border-zinc-200 dark:border-zinc-700 ' +
+                                'text-zinc-400 dark:text-zinc-500'
+                              : 'border-zinc-300 dark:border-zinc-600 ' +
+                                'text-zinc-800 dark:text-zinc-100'}`}
+                        >
+                          {hidden
+                            ? <EyeOff className="h-3 w-3" />
+                            : <Eye className="h-3 w-3" />}
+                          {c.label}
+                        </button>
+                      );
+                    })}
+                    {allowed.length === 0 && (
+                      <span className="text-xs text-zinc-400">
+                        All commodities are hidden globally.
+                      </span>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
       </section>
     </div>
   );

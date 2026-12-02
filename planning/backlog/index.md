@@ -14,7 +14,7 @@ scale (1, 2, 3, 5, 8); keep any single execution batch ≤ 5 points.
 
 | ID | Title | Points | Depends on |
 |---|---|---|---|
-| [SM-15](SM-15-environment-isolation.md) | Environment isolation — dedicated projects/resources per env (currently one project, env-suffixed) | 3 | SM-09 |
+| — | _No open tickets — backlog clear._ | — | — |
 
 New tweaks/features get the next free id (SM-40+). Add a row here and a ticket
 file, then implement dev → staging → main.
@@ -115,8 +115,11 @@ the full ticket + implementation notes. Do **not** re-plan these.
   `functions/package.json` (`engines.node: "22"`, `@types/node: "^22.0.0"`),
   `deploy.yml`, `sync-docs.yml`, and `copy-historical.yml`; verified full test
   suite compatibility; confirmed live staging/main functions are ACTIVE.
-- **Guidance Scenario / What-If Simulator** SM-67 *(on `shuddhi-moolam/dev`;
-  awaiting promotion once GitHub Actions resumes)*: pure scenario engine
+- **Environment isolation** SM-15: single-project env-suffixed isolation
+  (`sai-shuddhi-moolam` `_dev` / `_staging` / prod Drive folders, Sheets,
+  Firestore collections, Cloud Functions, and `dashboard/.env.*`) shipped;
+  multi-project Firebase split declined 2026-11-28.
+- **Guidance Scenario / What-If Simulator** SM-67: pure scenario engine
   (`scenario.ts`) + collapsible `WhatIfSimulator` panel on `GuidancePage` for
   ephemeral BOM gram tweaks and commodity price moves (`%`), showing blended
   cost delta, per-commodity breakdown, and recalculated swap suggestions.
@@ -127,22 +130,32 @@ the full ticket + implementation notes. Do **not** re-plan these.
   with `if: vars.CI_PROVIDER != 'cloudbuild'`; added `cloudbuild.yaml`,
   `infra/cloudbuild/triggers.yaml` (4 disabled triggers), `create-triggers.mjs`,
   and `ciWrappers.test.ts` parity tests.
-- **Guidance 3-Month Forecasting with Confidence Bands** SM-69 *(on
-  `shuddhi-moolam/dev`)*: damped Holt linear trend (`forecast.ts`) with
-  rolling-origin backtest MAE/MAPE, 80% `sqrt(h)` confidence intervals,
-  single-material `GuidancePage` chart band overlay, and monthly card summary.
-- **Weekly scheduled guidance buy-window alerts** SM-70 *(on
-  `shuddhi-moolam/dev`; completes `SM-34`)*: per-user opt-in + validated email +
-  dip threshold (`userSettings` / `SettingsPage`), Monday cron
-  `guidanceAlert${suffix}` verifying premium entitlement, SM-61 quarterly &
-  next-month seasonal buy signals, and strict non-prod email pinning to
-  `crnarendran@gmail.com`.
-- **Mobile drawer & MultiSelect alignment** SM-71 *(on
-  `shuddhi-moolam/dev`)*: viewport-safe `multiSelectLayoutClasses` (`align`,
-  `fullWidth`, `mobileFullWidth`) fixing left-edge popover clipping in the
-  mobile drawer (`ContextSwitcher`) and report toolbars (`SeasonalPage`,
-  `SpreadsPage`), `FileMonitor` mobile filter popover (`left-0 sm:right-0`) +
-  wrapping search bar, and `GuidancePage` mobile KPI spacing.
+- **Guidance 3-Month Forecasting with Confidence Bands** SM-69: damped Holt
+  linear trend (`forecast.ts`) with rolling-origin backtest MAE/MAPE, 80%
+  `sqrt(h)` confidence intervals, single-material `GuidancePage` chart band
+  overlay, and monthly card summary.
+- **Weekly scheduled guidance buy-window alerts** SM-70 *(completes
+  `SM-34`)*: per-user opt-in + validated email + dip threshold
+  (`userSettings` / `SettingsPage`), Monday cron `guidanceAlert${suffix}`
+  verifying premium entitlement, SM-61 quarterly & next-month seasonal buy
+  signals, and strict non-prod email pinning to `crnarendran@gmail.com`.
+- **Mobile drawer & MultiSelect alignment** SM-71: viewport-safe
+  `multiSelectLayoutClasses` (`align`, `fullWidth`, `mobileFullWidth`) fixing
+  left-edge popover clipping in the mobile drawer (`ContextSwitcher`) and
+  report toolbars (`SeasonalPage`, `SpreadsPage`), `FileMonitor` mobile filter
+  popover (`left-0 sm:right-0`) + wrapping search bar, and `GuidancePage`
+  mobile KPI spacing.
+- **Self-contained unit tests & `verify:local`** SM-72: mocked `../firebase` in
+  `dashboard/src/lib/analytics.test.ts` so `vitest` passes with zero `.env`
+  files, and added root `"verify:local"` (`npm --prefix functions test &&
+  npm --prefix dashboard test`) failing non-zero if either suite fails.
+- **§20 Web UI Standard compliance** SM-73: unified 10-route `navigation.ts`
+  registry with tooltips & role/plan gating, `Layout.tsx` fixed `lg:` sidebar +
+  compact `h-14` top bar + `Escape`/scroll-locked mobile drawer + `SM-71`
+  `ContextSwitcher` (retiring `SubTabs` & `SettingsSection`), `usePlan.ts`
+  cold-load entitlement race fix, `title`/`aria-label`/`aria-pressed` a11y pass,
+  collapsible `SettingsPage` per-report exclusions, and `min-h-dvh`/`100dvh`
+  migration across the dashboard (`466cc13`).
 
 **Backfill (SM-15 historical):** handled by regular manual ingestion — see
 `planning/archive/SM-15-historical-backfill.md`.

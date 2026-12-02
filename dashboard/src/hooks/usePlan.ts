@@ -20,37 +20,72 @@ const DATA_EDITOR_EMAILS = [
  * The signed-in user's plan (SM-42). Premium unlocks creating your own
  * companies/materials; free users only view companies shared with them.
  * Reads entitlements/{uid}; founders resolve to premium without a doc.
+ * @returns {{ plan: Plan; premium: boolean; loading: boolean }} Active plan,
+ *   premium flag, and loading status until auth and entitlements settle.
  */
-export function usePlan(): { plan: Plan; premium: boolean; loading: boolean } {
-  const [uid, setUid] = useState<string | null>(auth.currentUser?.uid ?? null);
+export function usePlan(): {
+  plan: Plan;
+  premium: boolean;
+  loading: boolean;
+} {
+  const [uid, setUid] = useState<string | null>(
+    auth.currentUser?.uid ?? null
+  );
   const [email, setEmail] = useState<string | null>(
     auth.currentUser?.email ?? null
   );
+  const [authReady, setAuthReady] = useState<boolean>(
+    () => Boolean(auth.currentUser)
+  );
+  const [settledUid, setSettledUid] = useState<string | null | undefined>(
+    undefined
+  );
   const [plan, setPlan] = useState<Plan>('free');
-  const [loading, setLoading] = useState(true);
 
-  useEffect(() => onAuthStateChanged(auth, (u) => {
-    setUid(u?.uid ?? null);
-    setEmail(u?.email ?? null);
-  }), []);
+  useEffect(
+    () =>
+      onAuthStateChanged(auth, (u) => {
+        setUid(u?.uid ?? null);
+        setEmail(u?.email ?? null);
+        setAuthReady(true);
+      }),
+    []
+  );
 
   useEffect(() => {
-    if (!uid) { setPlan('free'); setLoading(false); return; }
+    if (!authReady) return;
+    if (!uid) {
+      setPlan('free');
+      setSettledUid(null);
+      return;
+    }
     if (email && FOUNDER_EMAILS.includes(email.toLowerCase())) {
-      setPlan('premium'); setLoading(false); return;
+      setPlan('premium');
+      setSettledUid(uid);
+      return;
     }
     return onSnapshot(
       doc(db, 'entitlements', uid),
       (snap) => {
-        setPlan(snap.exists() && snap.data().plan === 'premium'
-          ? 'premium' : 'free');
-        setLoading(false);
+        setPlan(
+          snap.exists() && snap.data().plan === 'premium' ? 'premium' : 'free'
+        );
+        setSettledUid(uid);
       },
-      () => { setPlan('free'); setLoading(false); }
+      () => {
+        setPlan('free');
+        setSettledUid(uid);
+      }
     );
-  }, [uid, email]);
+  }, [authReady, uid, email]);
 
-  return { plan, premium: plan === 'premium', loading };
+  const loading = !authReady || settledUid !== uid;
+  const effectivePlan: Plan = loading ? 'free' : plan;
+  return {
+    plan: effectivePlan,
+    premium: effectivePlan === 'premium',
+    loading,
+  };
 }
 
 /** True when the signed-in user is a founder/admin (SM-42 admin panel). */

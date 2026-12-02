@@ -1,8 +1,13 @@
 ---
+id: SM-15
 title: "SM-15: Backend Environment Isolation"
-status: "in-progress"
+type: ticket
 points: 5
+status: shipped
+depends_on: [SM-09]
 assigned_to: "Developer"
+created_at: 2026-11-28
+tags: [infra, firebase, isolation]
 ---
 
 # SM-15: Backend Environment Isolation (Dev/Staging/Prod)
@@ -42,3 +47,6 @@ Currently, all deployed backend environments run on the same Firebase project bu
 ## Acceptance Criteria
 - Running `npm run lint` and `npm test` in `functions` and `dashboard` succeed.
 - There are no hardcoded string overlaps for external resources between dev and prod.
+
+## Resolution (2026-11-28)
+Single-project environment-suffixed isolation (`sai-shuddhi-moolam` with `_dev`, `_staging`, and unsuffixed prod Drive folders, Master Sheets, Firestore collections, Cloud Functions, and `dashboard/.env.*` builds) shipped and is live across all three environments. On 2026-11-28, the user decided not to split into separate Firebase/GCP projects per environment and approved archiving `SM-15`.

@@ -205,7 +205,7 @@ export const FileMonitor = ({ runs, loading }: { runs: PipelineRun[], loading: b
   const failedCount = runs.filter(r => r.status === 'failed' || r.status === 'dead_letter').length;
 
   return (
-    <div className="flex h-[calc(100vh-12rem)] gap-6 relative overflow-hidden">
+    <div className="flex min-h-[28rem] lg:h-[calc(100dvh-12rem)] gap-6 relative overflow-hidden">
       <div className={`flex-1 flex flex-col bg-white dark:bg-zinc-800/80 shadow-sm rounded-lg overflow-hidden transition-all duration-300 border border-gray-200 dark:border-zinc-700 ${selectedRun ? 'md:mr-[35%]' : ''}`}>
         
         {failedCount > 0 && (

@@ -139,6 +139,9 @@ export function MultiSelect({
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
+        aria-expanded={open}
+        aria-haspopup="listbox"
+        title={label ? `${label}: ${summary}` : summary}
         className={layout.button}
       >
         <span className="flex items-center gap-2 min-w-0">

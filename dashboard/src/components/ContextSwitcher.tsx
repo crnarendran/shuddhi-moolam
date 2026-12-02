@@ -74,6 +74,7 @@ export function ContextSwitcher({
         )}
         <select
           aria-label="Company"
+          title="Select company workspace"
           className={`${selCls} ${companyBorder} ${companyWidth}`}
           value={companyId ?? ''}
           onChange={(e) => {
@@ -130,6 +131,7 @@ export function ContextSwitcher({
         ) : (
           <select
             aria-label="Product"
+            title="Filter by product"
             className={`${selCls} ${productWidth} border-zinc-300
               dark:border-zinc-700 text-zinc-700 dark:text-zinc-200`}
             value={materialId ?? ''}

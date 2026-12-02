@@ -1,0 +1,28 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node C:/Naren/.swarm-ops-runtime/scripts/hooks/precompact-capture.mjs --session-start",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "manual|auto",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node C:/Naren/.swarm-ops-runtime/scripts/hooks/precompact-capture.mjs",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
