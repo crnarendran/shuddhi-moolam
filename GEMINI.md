@@ -1,4 +1,4 @@
-<!-- BEGIN GENERATED: swarm-protocol-gemini from swarm-ops GEMINI.md @ a25074dd. Do not edit here: change swarm-ops GEMINI.md and run its scripts/sync-agents-protocol.mjs (§17). -->
+<!-- BEGIN GENERATED: swarm-protocol-gemini from swarm-ops GEMINI.md @ 3ace15a3. Do not edit here: change swarm-ops GEMINI.md and run its scripts/sync-agents-protocol.mjs (§17). -->
 
 ## 0. About this file
 
@@ -39,11 +39,14 @@ block at the end of sanjeev-ai `.agents/AGENTS.md`. Source: swarm-ops
   `staging` -> `main` PR, not again on `main`. Docs sync runs from `staging`
   only. A dev-only repo keeps its deploy and docs sync on `dev`; only CI
   stops. CI stays runnable by hand (`workflow_dispatch`).
-- **Skill evals (2026-11-28, SKE-4; amended 2026-11-29, SKE-5):** a change to
-  a project's skills passes `npm run skill-evals` (exit 0) before
-  dev->staging; paste the report summary into the promotion note. Subscription
-  sign-ins, or for Gemini a free-tier API key with no billing and synthetic
-  cases only; a quota message stops the run (§11).
+- **Skill evals (2026-11-28, SKE-4; amended SKE-5, SKE-6 and SKE-7 2026-11-30):**
+  they never block promotion. Note "skill evals pending" when a promoted batch
+  changed skills; the project's orchestrator runs `npm run skill-evals`
+  afterwards, when quota allows, and turns failures into fix stories.
+  Subscription sign-ins, or for Gemini a free-tier API key with no billing and
+  synthetic cases only (no per-run approval); a quota message stops the run (§11).
+  Several pending batches on one skill: test once, its latest version on the
+  integration branch; that closes the earlier notes and names the commit tested.
 
 ## 11. Escalation: what blocks you goes to whom
 
@@ -273,5 +276,15 @@ first time you call each one, so do that first call while the user is there.
    significant step (`dev` or `testing`); after fixing a flagged regression,
    renew with `phase: testing` and a note.
 5. Close-out per §13, then `release_lease`, then `claim_next` again.
+
+## 20. Web UI standard (user, 2026-12-01)
+
+Every web UI uses an app shell: a compact top bar; a burger menu opening a side
+panel on phones, a fixed side panel on wide screens; one page or tab per function
+from one navigation list; secondary content in collapsible panels; a
+self-explanatory tooltip and accessible label on every control; phone-first at
+360 px (check 360 and 390), no fixed screen height (`dvh`). Reference: JLG
+dashboard `dashboard/src/Layout.tsx` + `navigation.ts` (description = tooltip).
+New UIs now; existing ones as each project schedules; every onboarding includes it.
 
 <!-- END GENERATED: swarm-protocol-gemini -->

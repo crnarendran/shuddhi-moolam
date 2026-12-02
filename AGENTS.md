@@ -163,7 +163,7 @@ URL after (a) it reaches the `portal_docs` collection via a `staging` sync and
 (b) the `docs-portal` app is redeployed so its static route regenerates — see
 `knowledge/infrastructure.md`.
 
-<!-- BEGIN GENERATED: swarm-protocol from swarm-ops AGENTS.md @ a25074dd. Do not edit here: change swarm-ops AGENTS.md and run its scripts/sync-agents-protocol.mjs (§17). -->
+<!-- BEGIN GENERATED: swarm-protocol from swarm-ops AGENTS.md @ 3ace15a3. Do not edit here: change swarm-ops AGENTS.md and run its scripts/sync-agents-protocol.mjs (§17). -->
 
 ## 5. Swarm Architecture (Multi-Agent Roles)
 
@@ -388,12 +388,18 @@ project's orchestrator applies this rule in its own `.github/workflows`. Before
 dropping CI on `main`, it checks that no deploy workflow depends on a CI run
 there.
 
-**Skill evals before promotion (user-approved 2026-11-28, SKE-4; amended
-2026-11-29, SKE-5).** A change to a project's skills passes that project's
-skill evals (`npm run skill-evals`, exit 0) before dev→staging; paste the
-report summary into the promotion note. Evals run on subscription sign-ins, or
-for Gemini on a free-tier API key with no billing and synthetic cases only; a
-quota message stops the run (§11).
+**Skill evals run after promotion, never before it (user-approved 2026-11-28,
+SKE-4; amended 2026-11-29, SKE-5, and 2026-11-30, SKE-6: "Let's not block
+promotion to complete skills testing", and SKE-7: "test only latest").** Promotion goes ahead as usual. When a
+promoted batch changed a project's skills, say "skill evals pending" in the
+promotion note; that project's orchestrator then runs its skill evals
+(`npm run skill-evals`) when quota allows, and turns any failure into a fix
+story. Evals run on subscription sign-ins, or for Gemini on a free-tier API key
+with no billing and synthetic cases only, which need no per-run approval; a
+quota message stops the run (§11). When several promoted batches changed the
+same skill before its evals ran, run them once, against that skill's current
+version on the integration branch; that run closes the earlier "skill evals
+pending" notes, and its note names the commit tested.
 
 **NEVER force-push `dev`/`staging`/`main`.** A rejected push means someone
 pushed first: `git fetch` + merge/rebase, resolve by KEEPING BOTH sides, then
@@ -1358,5 +1364,31 @@ then `release_lease`, then `claim_next` again.
 why, its dependencies are Done, its verification steps are written, and any
 user decision it needs has been made (RT-1). The location of a story's code
 (dev, staging, main) is derived from git by the seed (RT-8), never typed.
+
+## 20. Web UI standard (user decision, 2026-12-01, SAG-10)
+
+The user, 2026-12-01: "we need UX similar to JLG, in general we need to follow this
+for all projects. Burger menu with side panel, different tabs or pages for different
+functionality, compact design to maximise mobile space, use collapsible panels where
+possible again to wisely use viewport space, tooltip self explanatory options."
+
+**Every web UI in every project uses an app shell:**
+- a compact top bar;
+- a burger menu that opens a side panel on phones, and a fixed side panel on wide
+  screens;
+- one page or tab per function, driven by one navigation list;
+- secondary content in collapsible panels;
+- every control and menu item has a self-explanatory tooltip and an accessible label;
+- designed phone-first: it works at **360 px** wide (check at 360 and 390 CSS px), and
+  assumes no fixed screen height (use `dvh` units), to make the most of the screen.
+
+**Reference implementation:** the JLG dashboard, `dashboard/src/Layout.tsx` and
+`dashboard/src/navigation.ts` (jlg/main 2baa1bc). Each navigation entry carries an id,
+label, route and description; the description is the item's tooltip.
+
+**Applies to** new UIs from now on, and to existing UIs as their projects schedule it
+(each orchestrator owns its own adoption; it is not a reason to stop other work). Every
+new project onboarding includes it. A spec for a user-facing screen says how it fits the
+shell.
 
 <!-- END GENERATED: swarm-protocol -->
