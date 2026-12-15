@@ -1,4 +1,4 @@
-<!-- BEGIN GENERATED: swarm-protocol-gemini from swarm-ops GEMINI.md @ 1328aacb. Do not edit here: change swarm-ops GEMINI.md and run its scripts/sync-agents-protocol.mjs (§17). -->
+<!-- BEGIN GENERATED: swarm-protocol-gemini from swarm-ops GEMINI.md @ bfd7c8b6. Do not edit here: change swarm-ops GEMINI.md and run its scripts/sync-agents-protocol.mjs (§17). -->
 
 ## 0. About this file
 
@@ -39,6 +39,11 @@ block at the end of sanjeev-ai `.agents/AGENTS.md`. Source: swarm-ops
   `staging` -> `main` PR, not again on `main`. Docs sync runs from `staging`
   only. A dev-only repo keeps its deploy and docs sync on `dev`; only CI
   stops. CI stays runnable by hand (`workflow_dispatch`).
+- **Build minutes (2026-12-15, every project, GitHub Actions and Cloud
+  Build):** (1) cheapest failing checks first, slow suites and deploys last,
+  stop on the first failure; (2) cache installs, no cold `npm ci` per step;
+  (3) skip a run whose sha already passed on that trigger. Each project's
+  orchestrator applies these in its own build files.
 - **Skill evals (2026-11-28, SKE-4; amended SKE-5, SKE-6 and SKE-7 2026-11-30):**
   they never block promotion. Note "skill evals pending" when a promoted batch
   changed skills; the project's orchestrator runs `npm run skill-evals`

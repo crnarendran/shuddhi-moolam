@@ -163,7 +163,7 @@ URL after (a) it reaches the `portal_docs` collection via a `staging` sync and
 (b) the `docs-portal` app is redeployed so its static route regenerates — see
 `knowledge/infrastructure.md`.
 
-<!-- BEGIN GENERATED: swarm-protocol from swarm-ops AGENTS.md @ 1328aacb. Do not edit here: change swarm-ops AGENTS.md and run its scripts/sync-agents-protocol.mjs (§17). -->
+<!-- BEGIN GENERATED: swarm-protocol from swarm-ops AGENTS.md @ bfd7c8b6. Do not edit here: change swarm-ops AGENTS.md and run its scripts/sync-agents-protocol.mjs (§17). -->
 
 ## 5. Swarm Architecture (Multi-Agent Roles)
 
@@ -387,6 +387,23 @@ pushes, since there is nowhere else to run them; only CI stops. Each
 project's orchestrator applies this rule in its own `.github/workflows`. Before
 dropping CI on `main`, it checks that no deploy workflow depends on a CI run
 there.
+
+**Three build-minute rules for every hosted build (user-approved 2026-12-15:
+"Add the three rules to AGENTS.md for all projects").** They apply to GitHub
+Actions and Cloud Build alike, in every project, because both bill by the
+minute past a free allowance (Cloud Build: 2,500 minutes a month per billing
+account). Each project's orchestrator applies them in its own build files
+(`.github/workflows`, `cloudbuild*.yaml`):
+1. **Cheap checks first.** Order the steps so the fastest ones that can fail
+   (lint, type-check, unit tests, the build) run before the slow ones
+   (emulator suites, e2e, deploys), and a failure stops the run. A red run
+   should cost minutes, not the whole pipeline.
+2. **Cache the installs.** Don't run a cold `npm ci` per step or per run when
+   the lockfile hasn't changed: use the runner's dependency cache, or install
+   once into a shared volume or a prebuilt image.
+3. **Don't rebuild a commit that already passed.** Before a run's paid work,
+   check whether the same sha already went green on that trigger, and skip it
+   if so. Re-running is for a red or cancelled run, and done on purpose.
 
 **Skill evals run after promotion, never before it (user-approved 2026-11-28,
 SKE-4; amended 2026-11-29, SKE-5, and 2026-11-30, SKE-6: "Let's not block
